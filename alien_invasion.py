@@ -1,3 +1,13 @@
+
+"""
+Alien Invasion - Track 1
+DISUKHI AHMED
+Runs the Alien Invasion
+"""
+
+
+
+
 import sys
 import pygame
 from settings import Settings
@@ -5,7 +15,7 @@ from ship import Ship
 from arsenal import Arsenal
 # from game_stats import GameStats
 # from alien import Alien
-# from alien_fleet import AlienFleet
+from alien_fleet import AlienFleet
 # from time import sleep, time
 # from button import Button
 # from hud import HUD
@@ -36,7 +46,7 @@ class AlienInvasion:
         self.laser_sound.set_volume(0.6)
 
         self.ship = Ship(self, Arsenal(self))
-     #   self.alien_fleet = AlienFleet(self)
+        self.alien_fleet = AlienFleet(self)
     #    self.alien_fleet.create_fleet()
 
    #     self.play_button = Button(self, "Play")
@@ -51,7 +61,7 @@ class AlienInvasion:
             self._check_events()
             if self.game_active:
                 self.ship.update()
-            #    self.alien_fleet.update_fleet()
+                self.alien_fleet.update_fleet()
             #    self._check_collisions()
             self._update_screen()
             self.clock.tick(self.settings.FPS)
@@ -175,7 +185,7 @@ class AlienInvasion:
    #     if not self.game_active:
    #         self.play_button.draw()
     #        pygame.mouse.set_visible(True)
-     #   self.alien_fleet.draw()
+        self.alien_fleet.draw()
         pygame.display.flip()   
     
 if __name__ == '__main__':
