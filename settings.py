@@ -35,6 +35,12 @@ class Settings:
         self.Hud_font_size = 36
         self.font_file = Path.cwd() / 'Assets' / 'Fonts' / 'Silkscreen' / 'Silkscreen-Regular.ttf'
 
+        self.enemy_bullet_speed = 4.0
+        self.enemy_bullet_width = 6
+        self.enemy_bullet_height = 15
+        self.enemy_bullet_color = (255, 60, 60)
+        self.enemy_fire_interval = 500
+
     def initialize_dynamic_settings(self) -> None:
             self.ship_speed = 5
             self.starting_ship_count = 3

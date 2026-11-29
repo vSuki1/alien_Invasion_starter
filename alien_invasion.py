@@ -16,6 +16,11 @@ from arsenal import Arsenal
 # from game_stats import GameStats
 # from alien import Alien
 from alien_fleet import AlienFleet
+
+from enemy_arsenal import EnemyArsenal
+
+
+
 # from time import sleep, time
 # from button import Button
 # from hud import HUD
@@ -50,6 +55,7 @@ class AlienInvasion:
     #    self.alien_fleet.create_fleet()
 
    #     self.play_button = Button(self, "Play")
+        self.enemy_arsenal = EnemyArsenal(self)
         
         self.game_active = True
         
@@ -62,6 +68,8 @@ class AlienInvasion:
             if self.game_active:
                 self.ship.update()
                 self.alien_fleet.update_fleet()
+                self.enemy_arsenal.update_arsenal()
+                
             #    self._check_collisions()
             self._update_screen()
             self.clock.tick(self.settings.FPS)
@@ -186,6 +194,7 @@ class AlienInvasion:
    #         self.play_button.draw()
     #        pygame.mouse.set_visible(True)
         self.alien_fleet.draw()
+        self.enemy_arsenal.draw()
         pygame.display.flip()   
     
 if __name__ == '__main__':

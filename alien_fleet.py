@@ -47,6 +47,7 @@ class AlienFleet:
         return x_offset, y_offset
     def calculate_fleet_size(self, alien_w, screen_w, alien_h, screen_h) -> Any:
         fleet_w = (screen_w//alien_w)
+     #   fleet_h = ((screen_h / 2) // alien_h)
         fleet_h = ((screen_h / 2) // alien_h)
 
         if fleet_w % 2 == 0:
