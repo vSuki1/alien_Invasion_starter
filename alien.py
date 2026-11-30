@@ -27,6 +27,8 @@ class Alien(Sprite):
         self.x = float(self.rect.x)
         self.y = float(self.rect.y)
 
+        self.health = 3
+
     def update(self) -> None:
         temp_speed = self.settings.fleet_speed
       #  if self.check_edges():

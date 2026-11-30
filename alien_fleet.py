@@ -95,7 +95,16 @@ class AlienFleet:
         return False
 
     def check_collisions(self, bullets):
-        return pygame.sprite.groupcollide(self.fleet, bullets, True, True)
+        collision_alien = pygame.sprite.groupcollide(self.fleet, bullets, False, True)
+
+        for alien in collision_alien:
+            alien.health -= collision_alien[alien][0].damage
+            print("Alien health:", alien.health)
+
+            if alien.health <= 0:
+                alien.kill()
+
+        return collision_alien
 
     def check_destroyed_status(self) -> bool:
         return not self.fleet

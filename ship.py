@@ -31,6 +31,11 @@ class Ship:
 
         self.shield_active = False  
         self.shields_left = 1      
+
+        self.shield_health = 5
+
+        self.shield = pygame.sprite.Sprite()
+        self.shield.rect = pygame.Rect(0, 0, self.rect.width, 10)
         
 
     def _center_ship(self) -> None:
@@ -41,6 +46,10 @@ class Ship:
     def update(self) -> None:
         self._update_ship_movement()
         self.arsenal.update_arsenal()
+
+
+        self.shield.rect.x = self.rect.x
+        self.shield.rect.y = self.rect.y - 15
 
     def _update_ship_movement(self) -> None:
         temp_speed = self.settings.ship_speed
@@ -53,11 +62,28 @@ class Ship:
     def draw(self) -> None:
         self.arsenal.draw()
         self.screen.blit(self.image, self.rect)
-
-
+       
         if self.shield_active:
-            pygame.draw.rect(self.screen, (0, 150, 255), (self.rect.x, self.rect.y - 15, self.rect.width, 10))
-    
+             pygame.draw.rect(self.screen, (0, 150, 255), self.shield.rect)
+
+
+
+
+
+
+    def check_shield_collisions(self, bullets) -> None:
+        if self.shield_active:
+            collision_shield = pygame.sprite.spritecollide(self.shield, bullets, True)
+
+            if collision_shield:
+                self.shield_health -= 1
+                print("shield health:", self.shield_health)
+
+                if self.shield_health <= 0:
+                    self.shield_health = 0
+                    self.shield_active = False
+                    print("Shield broken!")
+        
     
     def fire(self) -> bool:
         return self.arsenal.fire_bullet()
@@ -72,7 +98,7 @@ class Ship:
         if self.moving_right:
             self.x += self.settings.dash_distance
             if self.x + self.rect.width > self.boundaries.right:
-                self.x = self.boundaries.right - self.rect.width
+                self.x = self.boundaries.right - self.rect.width # 1160
 
         elif self.moving_left:
             self.x -= self.settings.dash_distance
@@ -86,10 +112,15 @@ class Ship:
         print(self.dashes_left)
 
     def activate_shield(self) -> None:
-        """Acivate shield if one is available."""
+        """Acivate shield if AVAILABLE."""
         if self.shields_left > 0 and self.shield_active == False:
             self.shield_active = True
             self.shields_left -= 1
+
+
+
+    def check_bullet_collisions(self, bullets):
+        return pygame.sprite.spritecollide(self, bullets, True)
             
 
     def check_collisions(self, aliens) -> bool:

@@ -1,6 +1,6 @@
 """
-Program Name: Alien Invasion - Charged Bullet
- Disukhi Ahmed
+Alien Invasion - Charged Bullet
+Disukhi Ahmed
 Purpose: Creates a larger bullet
 """
 
@@ -9,10 +9,10 @@ from bullet import Bullet
 
 
 class ChargedBullet(Bullet):
-    """Represents a charged laser that inherits from Bullet."""
+    """ a charged bullet that inherits from Bullet."""
 
     def __init__(self, game) -> None:
-        """Initialize a charged bullet."""
+        """ charged bullet."""
         super().__init__(game)
 
         self.image = pygame.transform.scale(
@@ -23,8 +23,9 @@ class ChargedBullet(Bullet):
         self.rect = self.image.get_rect()
         self.rect.midbottom = game.ship.rect.midtop
         self.y = float(self.rect.y)
+        self.damage = 3
 
     def update(self) -> None:
-        """Move the charged bullet upward."""
+        """Move the charged bullet up."""
         self.y -= self.settings.charged_bullet_speed
         self.rect.y = int(self.y)

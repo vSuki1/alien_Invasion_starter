@@ -70,11 +70,11 @@ class AlienInvasion:
                 self.alien_fleet.update_fleet()
                 self.enemy_arsenal.update_arsenal()
                 
-            #    self._check_collisions()
+                self._check_collisions()
             self._update_screen()
             self.clock.tick(self.settings.FPS)
 
-  #  def _check_collisions(self) -> None:
+    def _check_collisions(self) -> None:
         
    #    if self.ship.check_collisions(self.alien_fleet.fleet):
    #         self._check_game_status()
@@ -90,9 +90,15 @@ class AlienInvasion:
      #       self.game_stats.update_level()
     #        self.HUD.update_level()
 
+        self.ship.check_shield_collisions(self.enemy_arsenal.arsenal)
+
+        collisions = self.alien_fleet.check_collisions(self.ship.arsenal.arsenal)
+        if self.ship.check_bullet_collisions(self.enemy_arsenal.arsenal):
+            print("Ship hit!")
+
+        
 
 
-   #    collisions = self.alien_fleet.check_collisions(self.ship.arsenal.arsenal)
     #    if collisions:
      #       self.game_stats.update(collisions)
      #       self.HUD.update_scores()
@@ -184,7 +190,8 @@ class AlienInvasion:
 
 
         elif event.key == pygame.K_x:
-            self.ship.shield_active = True
+            if self.ship.shield_health > 0:
+                self.ship.shield_active = True
 
     def _update_screen(self) -> None:
         self.screen.blit(self.bg_image, (0, 0))
