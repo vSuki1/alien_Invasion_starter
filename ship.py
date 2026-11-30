@@ -11,6 +11,7 @@ class Ship:
     
 
     def __init__(self, game: 'AlienInvasion', arsenal: 'Arsenal') -> None:
+        """Initializes the ship and its abilities."""
         self.game = game
         self.settings = game.settings
         self.screen = game.screen
@@ -40,11 +41,13 @@ class Ship:
         
 
     def _center_ship(self) -> None:
+        """Centers the ship"""
         self.rect.midbottom = self.boundaries.midbottom
         self.x = float(self.rect.x)
 
 
     def update(self) -> None:
+        """Updates the ship bullets and shield position."""
         self._update_ship_movement()
         self.arsenal.update_arsenal()
 
@@ -53,6 +56,7 @@ class Ship:
         self.shield.rect.y = self.rect.y - 15
 
     def _update_ship_movement(self) -> None:
+        """Moves the ship within the  boundaries."""
         temp_speed = self.settings.ship_speed
         if self.moving_right and self.rect.right < self.boundaries.right:
             self.x += temp_speed
@@ -61,6 +65,7 @@ class Ship:
         self.rect.x = self.x
 
     def draw(self) -> None:
+        """Draws the ship, bullets, and shield."""
         self.arsenal.draw()
         self.screen.blit(self.image, self.rect)
        
@@ -73,6 +78,7 @@ class Ship:
 
 
     def check_shield_collisions(self, bullets) -> None:
+        """Checks shield collisions and  shield health."""
         if self.shield_active:
             collision_shield = pygame.sprite.spritecollide(self.shield, bullets, True)
 
@@ -87,9 +93,11 @@ class Ship:
         
     
     def fire(self) -> bool:
+        """Fires a normal bullet."""
         return self.arsenal.fire_bullet()
 
     def fire_charged(self) -> bool:
+         """Fires a charged bullet."""
          return self.arsenal.fire_charged_bullet()
 
     def dash(self) -> None:
@@ -121,8 +129,10 @@ class Ship:
 
 
     def check_bullet_collisions(self, bullets):
+        """Checks and removes bullets that hit the ship."""
         return pygame.sprite.spritecollide(self, bullets, True)
             
 
     def check_collisions(self, aliens) -> bool:
+        """Checks if the ship collides with an alien."""
         return pygame.sprite.spritecollideany(self, aliens) is not None

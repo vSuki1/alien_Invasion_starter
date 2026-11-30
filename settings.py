@@ -1,8 +1,21 @@
+
+
+
+"""
+Alien Invasion - Track 1
+DISUKHI AHMED
+Stores the settings for the game
+"""
+
+
+
 from pathlib import Path
 class Settings:
-
+    """Stores all game settings."""
 
     def __init__(self) -> None:
+        """Initializes the game settings."""
+
         self.name: str = 'Alien Invasion - Track 1'
         self.screen_w = 1200
         self.screen_h = 800
@@ -15,7 +28,7 @@ class Settings:
         self.ship_w = 40
         self.ship_h = 60
 
-        self.ship_health = 3
+        self.ship_health = 500
 
         self.bullet_file = Path.cwd() / 'Assets' / 'images' / 'laserBlast.png'
         self.laser_sound = Path.cwd() / 'Assets' / 'sound' / 'laser.mp3'
@@ -36,7 +49,7 @@ class Settings:
         self.Hud_font_size = 36
         self.font_file = Path.cwd() / 'Assets' / 'Fonts' / 'Silkscreen' / 'Silkscreen-Regular.ttf'
 
-        self.enemy_bullet_speed = 4.0
+        self.enemy_bullet_speed = 5
         self.enemy_bullet_width = 6
         self.enemy_bullet_height = 15
         self.enemy_bullet_color = (255, 60, 60)
@@ -45,7 +58,8 @@ class Settings:
 
 
     def initialize_dynamic_settings(self) -> None:
-            self.ship_speed = 5
+            """Initializes settings that change throughout the game"""
+            self.ship_speed = 3
             self.starting_ship_count = 3
 
             self.bullet_w = 25
@@ -74,6 +88,7 @@ class Settings:
 
 
     def increase_difficulty(self) -> None:
+        """Increases the difficulty of the game."""
         self.ship_speed *= self.difficuly_scale
         self.bullet_speed *= self.difficuly_scale
         self.fleet_speed *= self.difficuly_scale

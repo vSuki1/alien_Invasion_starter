@@ -9,6 +9,7 @@ if TYPE_CHECKING:
 
 class EnemyBullet(Sprite):
     def __init__(self, game: 'AlienInvasion', alien: 'Alien', direction = 0) -> None:
+        """Initializes the enemy bullet."""
         super().__init__()
         self.screen = game.screen
         self.settings = game.settings
@@ -26,6 +27,7 @@ class EnemyBullet(Sprite):
         
 
     def update(self) -> None:
+        """Moves the bullet down and diagonally"""
         self.y += self.settings.enemy_bullet_speed
 
         self.rect.y = int(self.y)
@@ -34,4 +36,5 @@ class EnemyBullet(Sprite):
         self.x += self.direction
 
     def draw_bullet(self) -> None:
+        """Draws the bullet"""
         pygame.draw.rect(self.screen, self.color, self.rect)

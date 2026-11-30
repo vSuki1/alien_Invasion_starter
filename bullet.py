@@ -1,3 +1,11 @@
+"""
+Alien Invasion - Track 1
+DISUKHI AHMED
+Creates and controls the ship's bullets
+"""
+
+
+
 import pygame
 from pygame.sprite import Sprite
 from typing import TYPE_CHECKING
@@ -7,7 +15,10 @@ if TYPE_CHECKING:
 
 
 class Bullet(Sprite):
+    """Initializes the bullet."""
     def __init__(self, game: 'AlienInvasion') -> None:
+        """Initializes the bullet."""
+
         super().__init__()
         self.screen = game.screen
         self.settings = game.settings
@@ -24,9 +35,11 @@ class Bullet(Sprite):
         self.damage = 1
 
     def update(self) -> None:
+        """Moves the bullet ."""
         self.y -= self.settings.bullet_speed
         self.rect.y = self.y
 
 
     def draw_bullet(self) -> None:
+        """Draws the bullet"""
         self.screen.blit(self.image, self.rect)

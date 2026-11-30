@@ -1,3 +1,10 @@
+"""
+Alien Invasion - Track 1
+DISUKHI AHMED
+Manages the bullets fired by enemies
+
+"""
+
 import pygame
 import random
 from typing import TYPE_CHECKING
@@ -8,7 +15,9 @@ if TYPE_CHECKING:
 
 
 class EnemyArsenal:
+    """Manages enemy bullets."""
     def __init__(self, game: 'AlienInvasion') -> None:
+        """Initializes the enemy arsenal."""
         self.game = game
         self.settings = game.settings
         self.arsenal = pygame.sprite.Group()
@@ -16,16 +25,19 @@ class EnemyArsenal:
         
 
     def update_arsenal(self) -> None:
+        """Fires and updates enemy bullets."""
         self.fire_bullet()
         self.arsenal.update()
         self.remove_bullets_offscreen()
 
     def remove_bullets_offscreen(self) -> None:
+        """Removes bullets that leave  screen."""
         for bullet in self.arsenal.copy():
             if bullet.rect.top >= self.settings.screen_h:
                 self.arsenal.remove(bullet)
 
     def draw(self) -> None:
+        """Draws the bullets"""
         for bullet in self.arsenal:
             bullet.draw_bullet()
 
@@ -42,7 +54,7 @@ class EnemyArsenal:
                     bullet = EnemyBullet(self.game, alien, 0)
                     self.arsenal.add(bullet)
 
-                elif self.game.round == 2:
+                elif self.game.round == 2 or self.game.round == 3:
                     bullet1 = EnemyBullet(self.game, alien, -2)
                     bullet2 = EnemyBullet(self.game, alien, 0)
                     bullet3 = EnemyBullet(self.game, alien, 2)

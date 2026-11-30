@@ -1,3 +1,11 @@
+"""
+Alien Invasion - Track 1
+DISUKHI AHMED
+Creates and controls individual aliens
+"""
+
+
+
 import pygame
 from pygame.sprite import Sprite
 from typing import TYPE_CHECKING
@@ -7,7 +15,9 @@ if TYPE_CHECKING:
 
 
 class Alien(Sprite):
+
     def __init__(self, fleet: 'AlienFleet', x: float, y: float) -> None:
+        """Initializes the alien and its health."""
         super().__init__()
         self.fleet = fleet
         self.screen = fleet.game.screen
@@ -33,6 +43,7 @@ class Alien(Sprite):
             self.health = 3
 
     def update(self) -> None:
+        """updates the position of the alien."""
         temp_speed = self.settings.fleet_speed
       #  if self.check_edges():
          #   self.settings.fleet_direction *= -1
@@ -44,8 +55,10 @@ class Alien(Sprite):
 
 
     def check_edges(self) -> bool:
+        """Checks if the alien reaches each screen edge."""
         return (self.rect.right >= self.boundaries.right or self.rect.left <= self.boundaries.left)
 
 
     def draw_alien(self) -> None:
+        """Draws the alien on the screen."""
         self.screen.blit(self.image, self.rect)
