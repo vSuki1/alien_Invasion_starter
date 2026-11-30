@@ -36,6 +36,7 @@ class Ship:
 
         self.shield = pygame.sprite.Sprite()
         self.shield.rect = pygame.Rect(0, 0, self.rect.width, 10)
+        self.health = self.settings.ship_health
         
 
     def _center_ship(self) -> None:

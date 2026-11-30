@@ -27,7 +27,10 @@ class Alien(Sprite):
         self.x = float(self.rect.x)
         self.y = float(self.rect.y)
 
-        self.health = 3
+        if fleet.game.round == 1:
+            self.health = 1
+        else:
+            self.health = 3
 
     def update(self) -> None:
         temp_speed = self.settings.fleet_speed

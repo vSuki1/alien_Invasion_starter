@@ -15,6 +15,7 @@ class Settings:
         self.ship_w = 40
         self.ship_h = 60
 
+        self.ship_health = 3
 
         self.bullet_file = Path.cwd() / 'Assets' / 'images' / 'laserBlast.png'
         self.laser_sound = Path.cwd() / 'Assets' / 'sound' / 'laser.mp3'
@@ -40,6 +41,8 @@ class Settings:
         self.enemy_bullet_height = 15
         self.enemy_bullet_color = (255, 60, 60)
         self.enemy_fire_interval = 500
+
+
 
     def initialize_dynamic_settings(self) -> None:
             self.ship_speed = 5

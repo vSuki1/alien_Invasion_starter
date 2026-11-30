@@ -38,14 +38,18 @@ class EnemyArsenal:
 
             if aliens:
                 alien = random.choice(aliens)
-                bullet1 = EnemyBullet(self.game, alien, -2)
-                bullet2 = EnemyBullet(self.game, alien, 0)
-                bullet3 = EnemyBullet(self.game, alien, 2)
+                if self.game.round == 1:
+                    bullet = EnemyBullet(self.game, alien, 0)
+                    self.arsenal.add(bullet)
 
+                elif self.game.round == 2:
+                    bullet1 = EnemyBullet(self.game, alien, -2)
+                    bullet2 = EnemyBullet(self.game, alien, 0)
+                    bullet3 = EnemyBullet(self.game, alien, 2)
 
-                self.arsenal.add(bullet1)
-                self.arsenal.add(bullet2)
-                self.arsenal.add(bullet3)
+                    self.arsenal.add(bullet1)
+                    self.arsenal.add(bullet2)
+                    self.arsenal.add(bullet3)
 
                 self.last_shot = current
                 return True
