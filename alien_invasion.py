@@ -22,8 +22,8 @@ from enemy_arsenal import EnemyArsenal
 
 
 from time import sleep, time
-# from button import Button
-# from hud import HUD
+from button import Button
+from hud import HUD
 
 
 class AlienInvasion:
@@ -44,7 +44,7 @@ class AlienInvasion:
 
 
         self.game_stats = GameStats(self)
-      #  self.HUD = HUD(self)
+        self.HUD = HUD(self)
 
         self.running = True
         self.clock = pygame.time.Clock()
@@ -57,10 +57,10 @@ class AlienInvasion:
         self.alien_fleet = AlienFleet(self)
     #    self.alien_fleet.create_fleet()
 
-   #     self.play_button = Button(self, "Play")
+        self.play_button = Button(self, "Play")
         self.enemy_arsenal = EnemyArsenal(self)
         
-        self.game_active = True
+        self.game_active = False
         
         self.charging = False
         self.charge_start = 0
@@ -147,16 +147,16 @@ class AlienInvasion:
          self.alien_fleet.fleet.empty()
          self.alien_fleet.create_fleet()
 
-#    def restart_game(self) -> None:
-#        self._reset_level()
-#        self.ship._center_ship()
-#        self.game_active = True
-#        self.game_stats.reset_stats()
-#
-#        self.HUD.update_scores()
+    def restart_game(self) -> None:
+        self._reset_level()
+        self.ship._center_ship()
+        self.game_active = True
+        self.game_stats.reset_stats()
 
-#        pygame.mouse.set_visible(False)
-#        self.settings.initialize_dynamic_settings()
+        self.HUD.update_scores()
+
+        pygame.mouse.set_visible(False)
+        self.settings.initialize_dynamic_settings()
 
 
     def _check_events(self) -> None:
@@ -171,13 +171,13 @@ class AlienInvasion:
             self._check_keydown_events(event)
          elif event.type == pygame.KEYUP:
             self._check_keyup_events(event)
-    #     elif event.type == pygame.MOUSEBUTTONDOWN:
-    #       self._check_button_clicked()
+         elif event.type == pygame.MOUSEBUTTONDOWN:
+           self._check_button_clicked()
 
-  #  def _check_button_clicked(self) -> None:
-   #     mouse_pos = pygame.mouse.get_pos()
-   #     if self.play_button.check_clicked(mouse_pos):
-    #        self.restart_game()
+    def _check_button_clicked(self) -> None:
+        mouse_pos = pygame.mouse.get_pos()
+        if self.play_button.check_clicked(mouse_pos):
+            self.restart_game()
        
     def _check_keyup_events(self, event) -> None:
         """checks  released keys."""
@@ -246,12 +246,13 @@ class AlienInvasion:
         """Updates the game screen."""
         self.screen.blit(self.bg_image, (0, 0))
         self.ship.draw()
-     #   self.HUD.draw()
-   #     if not self.game_active:
-   #         self.play_button.draw()
-    #        pygame.mouse.set_visible(True)
+        self.HUD.draw()
+        if not self.game_active:
+            self.play_button.draw()
+            pygame.mouse.set_visible(True)
         self.alien_fleet.draw()
         self.enemy_arsenal.draw()
+
         pygame.display.flip()   
     
 if __name__ == '__main__':
