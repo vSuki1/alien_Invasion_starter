@@ -13,10 +13,15 @@ class HUD:
         self.boundaries = game.screen.get_rect()
         self.game_stats = game.game_stats
         self.font = pygame.font.Font(self.settings.font_file, self.settings.Hud_font_size)
+        self.small_font = pygame.font.Font(self.settings.font_file, self.settings.Hud_small_font_size)
+        
         self.padding = 20
         self.update_scores()
         self._setup_life_image()
+        self.update_round()
         self.update_level()
+
+
 
 
 
@@ -54,11 +59,19 @@ class HUD:
 
     def update_level(self) -> None:
         level_str = f'Level: {self.game_stats.level:,.0f}'
-        self.level_image = self.font.render(level_str, True, self.settings.text_color, None)
+        self.level_image = self.small_font.render(level_str, True, self.settings.text_color, None)
         self.level_rect = self.level_image.get_rect()
         self.level_rect.left = self.padding
-        self.level_rect.top = self.life_rect.bottom + self.padding
-   
+        self.level_rect.bottom = self.boundaries.bottom - 50
+
+
+    def update_round(self) -> None:
+        round_str = f'Round: {self.game.round}'
+        self.round_image = self.small_font.render(round_str, True, self.settings.text_color, None)
+        self.round_rect = self.round_image.get_rect()
+        self.round_rect.left = self.padding
+        self.round_rect.bottom = self.boundaries.bottom - 20
+    
    
     def draw_lives(self) -> None:
         current_x = self.padding
@@ -73,4 +86,5 @@ class HUD:
         self.screen.blit(self.max_score_image, self.max_score_rect)
         self.screen.blit(self.score_image, self.score_rect)
         self.screen.blit(self.level_image, self.level_rect)
+        self.screen.blit(self.round_image, self.round_rect)
         self.draw_lives()

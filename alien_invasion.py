@@ -91,8 +91,8 @@ class AlienInvasion:
         
 
         
-    #    if self.alien_fleet.check_fleet_bottom():
-    #        self._check_game_status()
+        if self.alien_fleet.check_fleet_bottom():
+            self._check_game_status()
 
         if self.alien_fleet.check_destroyed_status():
             if self.round < 3:
@@ -102,8 +102,8 @@ class AlienInvasion:
                 self.settings.increase_difficulty()
             self._reset_level()
 
-     #       self.game_stats.update_level()
-    #        self.HUD.update_level()
+            self.game_stats.update_level()
+            self.HUD.update_level()
 
         self.ship.check_shield_collisions(self.enemy_arsenal.arsenal)
 
@@ -146,6 +146,7 @@ class AlienInvasion:
          self.enemy_arsenal.arsenal.empty()
          self.alien_fleet.fleet.empty()
          self.alien_fleet.create_fleet()
+         self.HUD.update_round()
 
     def restart_game(self) -> None:
         self._reset_level()

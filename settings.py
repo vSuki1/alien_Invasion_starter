@@ -47,6 +47,8 @@ class Settings:
         self.text_color = (255, 255, 255)
         self.button_font_size = 48
         self.Hud_font_size = 36
+        self.Hud_small_font_size = 24
+        
         self.font_file = Path.cwd() / 'Assets' / 'Fonts' / 'Silkscreen' / 'Silkscreen-Regular.ttf'
 
         self.enemy_bullet_speed = 5
