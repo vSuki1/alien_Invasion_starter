@@ -37,7 +37,7 @@ class Alien(Sprite):
         self.x = float(self.rect.x)
         self.y = float(self.rect.y)
 
-        if fleet.game.round == 1:
+        if fleet.game.level == 1:
             self.health = 1
         else:
             self.health = 3

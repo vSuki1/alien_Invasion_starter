@@ -34,7 +34,7 @@ class AlienInvasion:
         self.settings = Settings()
         self.settings.initialize_dynamic_settings()
 
-        self.round = 1
+        self.level = 1
 
         self.screen = pygame.display.set_mode((self.settings.screen_w, self.settings.screen_h))
         pygame.display.set_caption(self.settings.name)
@@ -89,29 +89,25 @@ class AlienInvasion:
 
         if self.alien_fleet.check_fleet_bottom():
             self._check_game_status()
-        
-
-        
-        if self.alien_fleet.check_fleet_bottom():
-            self._check_game_status()
 
         if self.alien_fleet.check_destroyed_status():
-            if self.round < 3:
-                self.round += 1
+            if self.level < 3:
+                self.level += 1
             else:
-                self.round = 1
+                self.level = 1
                 self.settings.increase_difficulty()
+                self.game_stats.update_round()
+                self.HUD.update_round()
+
             self._reset_level()
 
-            self.game_stats.update_level()
-            self.HUD.update_level()
 
         self.ship.check_shield_collisions(self.enemy_arsenal.arsenal)
 
         collisions = self.alien_fleet.check_collisions(self.ship.arsenal.arsenal)
         if self.ship.check_bullet_collisions(self.enemy_arsenal.arsenal):
-            print("Ship hit!")
             self.ship.health -= 1
+            # ship has invulnerability frames
 
         if self.ship.health <= 0:
             self._check_game_status()
@@ -133,23 +129,20 @@ class AlienInvasion:
 
             sleep(0.5)
         else:
-            self.game_active = True
-            self.round = 1
-            self.game_stats.reset_stats()
-            self.HUD.update_scores()
-            self._reset_level()
+            self.game_active = False
+            self.game_stats.save_scores()
 
         print("Game restarted!")
 
         sleep(0.5)
 
     def _reset_level(self) -> None:
-         """Resets the  round."""
+         """Resets the  level."""
          self.ship.arsenal.arsenal.empty()
          self.enemy_arsenal.arsenal.empty()
          self.alien_fleet.fleet.empty()
          self.alien_fleet.create_fleet()
-         self.HUD.update_round()
+         self.HUD.update_level()
 
          self.ship.health = self.settings.ship_health
          self.ship.shield_health = self.settings.shield_health
@@ -159,17 +152,28 @@ class AlienInvasion:
 
          self.HUD.update_health()
          self.HUD.update_shield()
+         self.HUD.update_charge()
 
     def restart_game(self) -> None:
+        """Resets game settings and starts a new game."""
+        self.settings.initialize_dynamic_settings()
+        self.game_stats.reset_stats()
+        self.level = 1
+
         self._reset_level()
+
+
         self.ship._center_ship()
         self.game_active = True
-        self.game_stats.reset_stats()
+
+
+        self.HUD.update_scores()
+        self.HUD.update_round()
+
 
         self.HUD.update_scores()
 
         pygame.mouse.set_visible(False)
-        self.settings.initialize_dynamic_settings()
 
 
     def _check_events(self) -> None:
@@ -188,6 +192,7 @@ class AlienInvasion:
            self._check_button_clicked()
 
     def _check_button_clicked(self) -> None:
+        """Checks if the play button was clicked"""
         mouse_pos = pygame.mouse.get_pos()
         if self.play_button.check_clicked(mouse_pos):
             self.restart_game()
@@ -241,17 +246,17 @@ class AlienInvasion:
 
 
         elif event.key == pygame.K_1:
-            self.round = 1
+            self.level = 1
             self._reset_level()
             print("Round 1")
 
         elif event.key == pygame.K_2:
-            self.round = 2
+            self.level = 2
             self._reset_level()
             print("Round 2")
 
         elif event.key == pygame.K_3:
-            self.round = 3
+            self.level = 3
             self._reset_level()
             print("Round 3")
 

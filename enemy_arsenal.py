@@ -50,11 +50,11 @@ class EnemyArsenal:
 
             if aliens:
                 alien = random.choice(aliens)
-                if self.game.round == 1:
+                if self.game.level == 1:
                     bullet = EnemyBullet(self.game, alien, 0)
                     self.arsenal.add(bullet)
 
-                elif self.game.round == 2 or self.game.round == 3:
+                elif self.game.level == 2 or self.game.level == 3:
                     bullet1 = EnemyBullet(self.game, alien, -2)
                     bullet2 = EnemyBullet(self.game, alien, 0)
                     bullet3 = EnemyBullet(self.game, alien, 2)

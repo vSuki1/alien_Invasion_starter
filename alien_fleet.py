@@ -33,7 +33,10 @@ class AlienFleet:
     def create_fleet(self) -> None:
         """Creates enemies based on the round."""
 
-        if self.game.round == 3:
+
+        self.fleet_direction = self.settings.fleet_direction
+
+        if self.game.level == 3:
             boss = Boss(self, 500, 50)
             self.fleet.add(boss)
             print("Boss created!")
@@ -102,7 +105,7 @@ class AlienFleet:
         alien: 'Alien'
         for alien in self.fleet:
             if alien.check_edges():
-                if self.game.round == 1:
+                if self.game.level == 1:
                      self._drop_alien_fleet()
                 self.fleet_direction *= -1
                 break
@@ -135,7 +138,11 @@ class AlienFleet:
         collision_alien = pygame.sprite.groupcollide(self.fleet, bullets, False, True)
 
         for alien in collision_alien:
+                
+
             alien.health -= collision_alien[alien][0].damage
+
+
             print("Alien health:", alien.health)
 
             if alien.health <= 0:

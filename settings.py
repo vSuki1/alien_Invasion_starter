@@ -70,7 +70,7 @@ class Settings:
             self.bullet_speed = 7
             self.bullet_amount = 5
 
-            self.fleet_speed = 2
+            self.fleet_speed = 1.5
             self.fleet_drop_speed = 40
             self.alien_points = 50
 
@@ -82,7 +82,7 @@ class Settings:
 
 
 
-            self.charge_time = 1000
+            self.charge_time = 500
             self.charged_bullet_w = 60       
             self.charged_bullet_h = 120      
             self.charged_bullet_speed = 10   
@@ -95,5 +95,9 @@ class Settings:
         self.ship_speed *= self.difficuly_scale
         self.bullet_speed *= self.difficuly_scale
         self.fleet_speed *= self.difficuly_scale
+
+
+        self.enemy_bullet_speed *= self.difficuly_scale
+        self.enemy_fire_interval /= self.difficuly_scale
 
        

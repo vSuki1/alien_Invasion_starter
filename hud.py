@@ -1,3 +1,14 @@
+
+"""
+Alien Invasion - Track 1
+DISUKHI AHMED
+Displays scores, lives, rounds, levels, charged shots and all health on the screen
+
+"""
+
+
+
+
 import pygame.font
 from typing import TYPE_CHECKING
 
@@ -30,6 +41,7 @@ class HUD:
 
 
     def _setup_life_image(self) -> None:
+        """Creates the ship image hud."""
         self.life_image = pygame.image.load(self.settings.ship_file)
         self.life_image = pygame.transform.scale(self.life_image, (self.settings.ship_w, self.settings.ship_h))
         self.life_rect = self.life_image.get_rect()
@@ -55,11 +67,13 @@ class HUD:
                 self.charge_color = (0, 255, 0)
 
     def update_scores(self) -> None:
+        """Updates the score, max score and hi score on hud"""
         self._update_max_score()
         self._update_score()
         self._update_hi_score()
 
     def _update_score(self) -> None:
+        """Updates the score on hud"""
         score_str = f'Score: {self.game_stats.score:,.0f}'
         self.score_image = self.font.render(score_str, True, self.settings.text_color, None)
         self.score_rect = self.score_image.get_rect()
@@ -67,6 +81,7 @@ class HUD:
         self.score_rect.top = self.max_score_rect.bottom + self.padding
 
     def _update_max_score(self) -> None:
+        """Updates the max score on hud"""
         max_score_str = f'Max-Score: {self.game_stats.max_score:,.0f}'
         self.max_score_image = self.font.render(max_score_str, True, self.settings.text_color, None)
         self.max_score_rect = self.max_score_image.get_rect()
@@ -75,25 +90,26 @@ class HUD:
 
 
     def _update_hi_score(self) -> None:
+        """Updates the hi score on hud"""
         hi_score_str = f'Hi-Score: {self.game_stats.hi_score:,.0f}'
         self.hi_score_image = self.font.render(hi_score_str, True, self.settings.text_color, None)
         self.hi_score_rect = self.hi_score_image.get_rect()
         self.hi_score_rect.midtop = (self.boundaries.centerx, self.padding)
 
-    def update_level(self) -> None:
-        level_str = f'Level: {self.game_stats.level:,.0f}'
-        self.level_image = self.small_font.render(level_str, True, self.settings.text_color, None)
-        self.level_rect = self.level_image.get_rect()
-        self.level_rect.left = self.padding
-        self.level_rect.bottom = self.boundaries.bottom - 50
-
-
     def update_round(self) -> None:
-        round_str = f'Round: {self.game.round}'
+        """Updates the round on hud"""
+        round_str = f'Round: {self.game_stats.round:,.0f}'
         self.round_image = self.small_font.render(round_str, True, self.settings.text_color, None)
         self.round_rect = self.round_image.get_rect()
         self.round_rect.left = self.padding
-        self.round_rect.bottom = self.boundaries.bottom - 20
+        self.round_rect.bottom = self.boundaries.bottom - 50
+
+
+    def update_level(self) -> None:
+        level_str = f'Level: {self.game.level}'
+        self.level_image = self.small_font.render(level_str, True, self.settings.text_color, None)
+        self.level_rect = self.level_image.get_rect()
+        self.level_rect.bottom = self.boundaries.bottom - 20
 
     def update_health(self) -> None:
         """Updates the ship health on hud"""
@@ -127,6 +143,7 @@ class HUD:
     
    
     def draw_lives(self) -> None:
+        """Draws the ship lives on hud"""
         current_x = self.padding
         current_y = self.padding
         for _ in range(self.game_stats.ships_left):
@@ -135,6 +152,7 @@ class HUD:
 
 
     def draw_dashes(self) -> None:
+        """Draws the ship dashes on hud"""
         current_x = self.dash_rect.x
         current_y = self.dash_rect.y
 
@@ -143,6 +161,7 @@ class HUD:
             current_x -= self.dash_rect.width + self.padding
 
     def draw(self) -> None:
+        """Draws the hud on the screen."""
         self.screen.blit(self.hi_score_image, self.hi_score_rect)
         self.screen.blit(self.max_score_image, self.max_score_rect)
         self.screen.blit(self.score_image, self.score_rect)
