@@ -33,7 +33,7 @@ class Ship:
         self.shield_active = False  
         self.shields_left = 1      
 
-        self.shield_health = 5
+        self.shield_health = self.settings.shield_health
 
         self.shield = pygame.sprite.Sprite()
         self.shield.rect = pygame.Rect(0, 0, self.rect.width, 10)

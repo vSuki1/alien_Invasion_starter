@@ -29,6 +29,7 @@ class Settings:
         self.ship_h = 60
 
         self.ship_health = 5
+        self.shield_health = 5
 
         self.bullet_file = Path.cwd() / 'Assets' / 'images' / 'laserBlast.png'
         self.laser_sound = Path.cwd() / 'Assets' / 'sound' / 'laser.mp3'

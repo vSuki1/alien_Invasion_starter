@@ -73,3 +73,4 @@ class GameStats:
         print(self.level)
 
  
+    
