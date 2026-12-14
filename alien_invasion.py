@@ -96,6 +96,7 @@ class AlienInvasion:
             else:
                 self.level = 1
                 self.settings.increase_difficulty()
+                self.game_stats.ships_left += 1
                 self.game_stats.update_round()
                 self.HUD.update_round()
 
